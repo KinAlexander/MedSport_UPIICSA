@@ -483,3 +483,18 @@ $RECYCLE.BIN/
 
 .env
 src/Api/ArchivosSubidos/
+
+# Archivos y herramientas temporales de pruebas
+GenerarHashesTemporales/
+asignar-contrasenas-temporales.sql
+
+# Archivos SQL de inicialización consolidados (no utilizados)
+db/00-crear-rol.sql
+db/01-esquema.sql
+db/02-datos-iniciales.sql
+db/03-permisos.sql
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
