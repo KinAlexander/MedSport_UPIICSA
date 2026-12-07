@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,7 +10,7 @@
 <body class="pagina-acceso">
   <main class="tarjeta-acceso">
     <h1>Servicios Estudiantiles</h1>
-    <p class="subtitulo">Actividades deportivas, culturales y servicio médico</p>
+    <p class="subtitulo">Actividades deportivas y servicio médico</p>
     <p id="mensaje" role="alert" hidden></p>
 
     <section id="paso-acceso">
@@ -54,6 +55,16 @@
       <h2>Crea tu contraseña</h2>
       <p>Mínimo 10 caracteres, con letras y números.</p>
       <form id="form-contrasena">
+        <label>Nombre completo
+          <input
+            type="text"
+            name="nombreCompleto"
+            maxlength="120"
+            autocomplete="name"
+            placeholder="Nombre(s) y apellidos">
+        </label>
+        <small>Solo para cuentas nuevas. Si ya tienes cuenta, puedes dejarlo vacío.</small>
+
         <label>Nueva contraseña
           <input type="password" name="contrasena" minlength="10" maxlength="128" required autocomplete="new-password">
         </label>

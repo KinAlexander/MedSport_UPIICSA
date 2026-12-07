@@ -498,3 +498,9 @@ db/03-permisos.sql
 .env
 .env.*
 !.env.example
+
+# Respaldo local de PostgreSQL
+servicios_estudiantiles_pre_deportes.dump
+
+# Respaldo local de PostgreSQL
+servicios_estudiantiles_pre_deportes.dump
