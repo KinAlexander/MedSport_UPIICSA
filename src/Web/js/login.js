@@ -1,3 +1,4 @@
+
 import { api } from "./api.js";
 import { guardarSesion, obtenerSesion } from "./sesion.js";
 import { $ } from "./ui.js";
@@ -36,7 +37,10 @@ $("#form-login").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target;
   enviar(f, async () => {
-    const sesion = await api.post("/api/auth/login", { correo: f.correo.value, contrasena: f.contrasena.value });
+    const sesion = await api.post("/api/auth/login", {
+      correo: f.correo.value,
+      contrasena: f.contrasena.value
+    });
     guardarSesion(sesion);
     window.location.href = "app.html";
   });
@@ -59,7 +63,9 @@ $("#form-correo").addEventListener("submit", (e) => {
   const f = e.target;
   enviar(f, async () => {
     correoRegistro = f.correo.value.trim();
-    const respuesta = await api.post("/api/auth/solicitar-codigo", { correo: correoRegistro });
+    const respuesta = await api.post("/api/auth/solicitar-codigo", {
+      correo: correoRegistro
+    });
     mensaje(respuesta.mensaje, "ok");
     ir("codigo");
   });
@@ -69,7 +75,10 @@ $("#form-codigo").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target;
   enviar(f, async () => {
-    const respuesta = await api.post("/api/auth/verificar-codigo", { correo: correoRegistro, codigo: f.codigo.value.trim() });
+    const respuesta = await api.post("/api/auth/verificar-codigo", {
+      correo: correoRegistro,
+      codigo: f.codigo.value.trim()
+    });
     tokenRegistro = respuesta.tokenRegistro;
     f.reset();
     ir("contrasena");
@@ -79,16 +88,20 @@ $("#form-codigo").addEventListener("submit", (e) => {
 $("#form-contrasena").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target;
+
   if (f.contrasena.value !== f.repetir.value) {
     mensaje("Las contraseñas no coinciden.");
     return;
   }
+
   enviar(f, async () => {
     const respuesta = await api.post("/api/auth/crear-contrasena", {
       correo: correoRegistro,
       tokenRegistro,
       contrasena: f.contrasena.value,
+      nombreCompleto: f.nombreCompleto.value.trim()
     });
+
     f.reset();
     tokenRegistro = "";
     ir("acceso");

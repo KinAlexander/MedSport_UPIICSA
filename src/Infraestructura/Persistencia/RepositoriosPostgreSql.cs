@@ -1,7 +1,9 @@
+
 using ServiciosEstudiantiles.Aplicacion.Actividades;
 using ServiciosEstudiantiles.Aplicacion.Asistencias;
 using ServiciosEstudiantiles.Aplicacion.Auditoria;
 using ServiciosEstudiantiles.Aplicacion.Auth;
+using ServiciosEstudiantiles.Aplicacion.Deportes;
 using ServiciosEstudiantiles.Aplicacion.Documentos;
 using ServiciosEstudiantiles.Aplicacion.Inscripciones;
 using ServiciosEstudiantiles.Aplicacion.Notificaciones;
@@ -9,6 +11,7 @@ using ServiciosEstudiantiles.Aplicacion.ServicioMedico;
 using ServiciosEstudiantiles.Dominio.Actividades;
 using ServiciosEstudiantiles.Dominio.Asistencias;
 using ServiciosEstudiantiles.Dominio.Auditoria;
+using ServiciosEstudiantiles.Dominio.Deportes;
 using ServiciosEstudiantiles.Dominio.Documentos;
 using ServiciosEstudiantiles.Dominio.Inscripciones;
 using ServiciosEstudiantiles.Dominio.Notificaciones;
@@ -18,7 +21,6 @@ using ServiciosEstudiantiles.Dominio.Usuarios;
 namespace ServiciosEstudiantiles.Infraestructura.Persistencia;
 
 // Un repositorio de PostgreSQL por cada contrato de la capa Aplicacion.
-// Toda la lógica está en RepositorioEf; cada clase solo dice a qué entidad y contrato corresponde.
 
 public class UsuarioRepositorioPg : RepositorioEf<Usuario>, IUsuarioRepositorio
 {
@@ -98,4 +100,15 @@ public class CampanaRepositorioPg : RepositorioEf<Campana>, ICampanaRepositorio
 public class RegistroAccesoRepositorioPg : RepositorioEf<RegistroAcceso>, IRegistroAccesoRepositorio
 {
     public RegistroAccesoRepositorioPg(AppDbContext contexto) : base(contexto) { }
+}
+
+// Repositorios de deportes
+public class DeporteRepositorioPg : RepositorioEf<Deporte>, IDeporteRepositorio
+{
+    public DeporteRepositorioPg(AppDbContext contexto) : base(contexto) { }
+}
+
+public class CoachDeporteRepositorioPg : RepositorioEf<CoachDeporte>, ICoachDeporteRepositorio
+{
+    public CoachDeporteRepositorioPg(AppDbContext contexto) : base(contexto) { }
 }
