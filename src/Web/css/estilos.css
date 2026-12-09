@@ -70,6 +70,7 @@ th { background: #efece8; font-size: .9rem; }
 .carga label { flex: 1 1 14rem; margin: 0; font-weight: 400; font-size: .9rem; }
 .acciones { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
 .acciones input { width: 12rem; }
+
 .resultados-alumno { list-style: none; padding: 0; margin: 0 0 .5rem; }
 .resultados-alumno li { padding: .2rem 0; }
 .alumno-elegido { font-weight: 600; color: var(--guinda); }
