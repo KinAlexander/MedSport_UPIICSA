@@ -720,6 +720,8 @@ async function deportesCoaches() {
       </p>
 
       <form id="form-autorizaciones">
+       <details class="desplegable-deportes">
+         <summary>Deportes disponibles</summary>
         <div class="fila-formulario">
           ${deportes.map((deporte) => `
             <label class="opcion">
@@ -733,6 +735,7 @@ async function deportesCoaches() {
             </label>
           `).join("")}
         </div>
+        </details>
 
         <p id="contador-deportes" class="vacio">
           ${autorizados.size} deportes autorizados actualmente.
