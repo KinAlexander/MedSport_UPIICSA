@@ -46,7 +46,7 @@ public class ValoracionServicio
             Observaciones = solicitud.Observaciones?.Trim()
         });
 
-        await _auditoria.RegistrarAsync(medico.Id, "Carga valoración médica", $"Alumno {alumno.Id}");
+        await _auditoria.RegistrarAsync(medico.Id, "Carga valoración médica", !string.IsNullOrWhiteSpace(alumno.Boleta) ? alumno.Boleta : $"Alumno {alumno.Id}");
         await _notificaciones.NotificarAsync(alumno.Id, "Ya está disponible tu valoración médica.");
         return await MapearAsync(valoracion);
     }
@@ -56,8 +56,8 @@ public class ValoracionServicio
 
     public async Task<IReadOnlyList<ValoracionDto>> PorAlumnoAsync(UsuarioActual medico, int alumnoId)
     {
-        await _usuarios.ObtenerAlumnoAsync(alumnoId);
-        await _auditoria.RegistrarAsync(medico.Id, "Consulta valoraciones", $"Alumno {alumnoId}");
+        var alumno = await _usuarios.ObtenerAlumnoAsync(alumnoId);
+        await _auditoria.RegistrarAsync(medico.Id, "Consulta valoraciones", !string.IsNullOrWhiteSpace(alumno.Boleta) ? alumno.Boleta : $"Alumno {alumno.Id}");
         return await ListarDeAlumnoAsync(alumnoId);
     }
 

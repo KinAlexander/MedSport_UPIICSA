@@ -40,7 +40,7 @@ public class ExpedienteServicio
     public async Task<ExpedienteDto> ObtenerAsync(UsuarioActual medico, int alumnoId)
     {
         var alumno = await _usuarios.ObtenerAlumnoAsync(alumnoId);
-        await _auditoria.RegistrarAsync(medico.Id, "Consulta expediente", $"Alumno {alumnoId}");
+        await _auditoria.RegistrarAsync(medico.Id, "Consulta expediente", !string.IsNullOrWhiteSpace(alumno.Boleta) ? alumno.Boleta : $"Alumno {alumnoId}");
         return await ConstruirAsync(alumno.Id, alumno.NombreCompleto);
     }
 
@@ -66,13 +66,13 @@ public class ExpedienteServicio
         if (esNuevo) await _expedientes.AgregarAsync(expediente);
         else await _expedientes.ActualizarAsync(expediente);
 
-        await _auditoria.RegistrarAsync(medico.Id, "Modifica expediente", $"Alumno {alumnoId}");
+        await _auditoria.RegistrarAsync(medico.Id, "Modifica expediente", !string.IsNullOrWhiteSpace(alumno.Boleta) ? alumno.Boleta : $"Alumno {alumno.Id}");
         return await ConstruirAsync(alumno.Id, alumno.NombreCompleto);
     }
 
     public async Task<ConsultaDto> RegistrarConsultaAsync(UsuarioActual medico, int alumnoId, RegistrarConsultaSolicitud s)
     {
-        await _usuarios.ObtenerAlumnoAsync(alumnoId);
+        var alumno = await _usuarios.ObtenerAlumnoAsync(alumnoId);
         if (string.IsNullOrWhiteSpace(s.Motivo) || s.Motivo.Trim().Length > 200)
             throw new ReglaNegocioException("El motivo de la consulta es obligatorio (máximo 200 caracteres).");
         if ((s.Diagnostico?.Length ?? 0) > 1000)
@@ -95,7 +95,7 @@ public class ExpedienteServicio
             Entregas = entregas.Select(e => new EntregaInsumo { Descripcion = e.Descripcion.Trim(), Cantidad = e.Cantidad }).ToList()
         });
 
-        await _auditoria.RegistrarAsync(medico.Id, "Registra consulta", $"Alumno {alumnoId}");
+        await _auditoria.RegistrarAsync(medico.Id, "Registra consulta", !string.IsNullOrWhiteSpace(alumno.Boleta) ? alumno.Boleta : $"Alumno {alumno.Id}");
         return Mapear(consulta);
     }
 

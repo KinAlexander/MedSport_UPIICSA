@@ -35,7 +35,7 @@ public class AtencionesServicio
         Exigir(s.Lugar, "El lugar", 100);
         Exigir(s.Motivo, "El motivo", 200);
         Exigir(s.AtencionBrindada, "La atención brindada", 500);
-        if (s.AlumnoId.HasValue) await _usuarios.ObtenerAlumnoAsync(s.AlumnoId.Value);
+        var alumno = s.AlumnoId.HasValue ? await _usuarios.ObtenerAlumnoAsync(s.AlumnoId.Value) : null;
 
         var atencion = await _primerosAuxilios.AgregarAsync(new AtencionPrimerosAuxilios
         {
@@ -46,7 +46,7 @@ public class AtencionesServicio
             AlumnoId = s.AlumnoId,
             MedicoId = medico.Id
         });
-        if (s.AlumnoId.HasValue) await _auditoria.RegistrarAsync(medico.Id, "Registra primeros auxilios", $"Alumno {s.AlumnoId}");
+        if (s.AlumnoId.HasValue) await _auditoria.RegistrarAsync(medico.Id, "Registra primeros auxilios", !string.IsNullOrWhiteSpace(alumno?.Boleta) ? alumno.Boleta : $"Alumno {s.AlumnoId}");
         return Mapear(atencion);
     }
 
@@ -58,7 +58,7 @@ public class AtencionesServicio
         if (!Enum.IsDefined(s.Triage)) throw new ReglaNegocioException("Nivel de triage no válido.");
         Exigir(s.DiagnosticoPreliminar, "El diagnóstico preliminar", 500);
         if ((s.Derivacion?.Length ?? 0) > 200) throw new ReglaNegocioException("La derivación no puede exceder 200 caracteres.");
-        if (s.AlumnoId.HasValue) await _usuarios.ObtenerAlumnoAsync(s.AlumnoId.Value);
+       var alumno = s.AlumnoId.HasValue ? await _usuarios.ObtenerAlumnoAsync(s.AlumnoId.Value) : null;
 
         var urgencia = await _urgencias.AgregarAsync(new Urgencia
         {
@@ -69,7 +69,7 @@ public class AtencionesServicio
             DiagnosticoPreliminar = s.DiagnosticoPreliminar.Trim(),
             Derivacion = string.IsNullOrWhiteSpace(s.Derivacion) ? null : s.Derivacion.Trim()
         });
-        if (s.AlumnoId.HasValue) await _auditoria.RegistrarAsync(medico.Id, "Registra urgencia", $"Alumno {s.AlumnoId}");
+        if (s.AlumnoId.HasValue) await _auditoria.RegistrarAsync(medico.Id, "Registra urgencia", !string.IsNullOrWhiteSpace(alumno?.Boleta) ? alumno.Boleta : $"Alumno {s.AlumnoId}");
         return Mapear(urgencia);
     }
 
